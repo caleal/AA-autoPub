@@ -34,9 +34,7 @@ driver = webdriver.Chrome()
 driver.get('https://ojs.aaresearchindex.com/')
 driver.find_element(By.LINK_TEXT,"Login").click();
 
-driver.implicitly_wait(20)
-driver.execute_script("document.body.style.zoom='50%'")
-
+driver.implicitly_wait(1)
 
 # LOGIN
 driver.find_element(By.ID, "username").send_keys(config.user)
