@@ -2,6 +2,7 @@ import docx
 
 
 def readDoc():
+	abstractArray = []
 	title = 0 # Title Exists
 	ID = " " # e.g. bxxxxx-yyyy, only pulls the bxxxxx values
 	docTitle = " " # Research Abstract Title
@@ -66,3 +67,4 @@ def readDoc():
 					abstractArray.append(absDict)
 					docVer = 0
 					lineNum = 0
+	return abstractArray

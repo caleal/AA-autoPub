@@ -2,6 +2,7 @@
 import os
 import time
 import docReader
+import autoPub_config as config
 
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
@@ -10,7 +11,11 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 
-docReader.readDoc()
+#######################
+# Abstract Processing #
+#######################
+
+abstractArray = docReader.readDoc()
 				
 ###########################################
 # OJS AUTOMATION RELATED CODE STARTS HERE #
@@ -21,17 +26,19 @@ chrome_options.add_experimental_option("detach", True)
 
 driver = webdriver.Chrome()
 
+######################################
+# THESE ARE THE SAME ACROSS ALL RUNS #
+######################################
+
 # OJS
 driver.get('https://ojs.aaresearchindex.com/')
 driver.find_element(By.LINK_TEXT,"Login").click();
 
 driver.implicitly_wait(20)
+driver.execute_script("document.body.style.zoom='50%'")
 
 user = "ojsmanager@ascendensasia.com"
 passw = "Ojsm#220615!"
-
-url = driver.current_url
-assert url == "https://ojs.aaresearchindex.com/index.php/index/login"
 
 # LOGIN
 driver.find_element(By.ID, "username").send_keys(user)
@@ -58,7 +65,7 @@ time.sleep(0.33);
 
 # BESTLINK
 # Change this to the EXACT institution listed in the OJS platform
-bcp = driver.find_element(By.LINK_TEXT, "Ascendens Asia Singapore – Bestlink College of the Philippines Journal of Multidisciplinary Research");
+bcp = driver.find_element(By.LINK_TEXT, config.group); # CONFIG
 bcp.click();
 time.sleep(0.33);
 
@@ -300,7 +307,7 @@ while True: # Very inefficient but I cannot be assed
 										driver.find_element(By.CSS_SELECTOR, "div.pkp-modal-scroll-container.relative.mt-6.flex-1.overflow-y-scroll > div > div > div.flex.w-full.flex-col.border-y.border-e.border-s.border-light > div.flex-grow > div > div > div.flex.justify-between.border-b.border-light.p-4 > div:nth-child(2) > div > button:nth-child(2)").click();
 
 										# SELECT ISSUE
-										driver.find_element(By.ID, "assignToIssue-issueId-control").send_keys("Vol. 8 No. 1 (2025): 9th SIMP - AAIRI – BCP Multidisciplinary Research Festival, Vol.8, No. 1 May 2025")
+										driver.find_element(By.ID, "assignToIssue-issueId-control").send_keys(config.journal) # CONFIG
 										time.sleep(.2)
 
 										# SAVE
