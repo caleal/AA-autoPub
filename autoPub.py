@@ -25,7 +25,7 @@ driver = webdriver.Chrome()
 driver.get('https://ojs.aaresearchindex.com/')
 driver.find_element(By.LINK_TEXT,"Login").click();
 
-driver.implicitly_wait(3)
+driver.implicitly_wait(20)
 
 user = "ojsmanager@ascendensasia.com"
 passw = "Ojsm#220615!"
