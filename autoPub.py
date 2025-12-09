@@ -165,7 +165,7 @@ while True: # Very inefficient but I cannot be assed
 				driver.find_element(By.XPATH, '//*[@id="contributor-givenName-control-en"]').send_keys(authName);
 				time.sleep(0.1);
 
-				# EMail
+				# EMAIL
 				driver.find_element(By.XPATH, '//*[@id="contributor-email-control"]').send_keys("ojsmanager@ascendensasia.com");
 				time.sleep(0.1);
 
@@ -226,7 +226,6 @@ while True: # Very inefficient but I cannot be assed
 			##################
 			# CONFIRM SUBMIT #
 			##################
-			time.sleep(1)
 			modal = driver.find_element(By.XPATH, "//div[@class='modal']");
 			time.sleep(1)
 			if(modal.is_displayed()):
@@ -318,7 +317,20 @@ while True: # Very inefficient but I cannot be assed
 										driver.find_element(By.XPATH, '//button[@label="Schedule For Publication"]').click();
 										time.sleep(1)
 
-										driver.get("https://ojs.aaresearchindex.com/index.php/aasgbcpjmra/submission")
+										# BANDAID
+										driver.get("https://ojs.aaresearchindex.com/index.php/index/user/profile")
+
+										driver.find_element(By.CLASS_NAME, "pkpButton").click();
+										time.sleep(0.33);
+
+										# BESTLINK
+										# Change this to the EXACT institution listed in the OJS platform
+										bcp = driver.find_element(By.LINK_TEXT, config.group); # CONFIG
+										bcp.click();
+										time.sleep(0.33);
+
+										driver.find_element(By.LINK_TEXT, 'Start A New Submission').click();
+										time.sleep(.5)
 										completed = 1
 										break
 									else:
