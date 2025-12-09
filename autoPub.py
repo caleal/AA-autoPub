@@ -37,14 +37,12 @@ driver.find_element(By.LINK_TEXT,"Login").click();
 driver.implicitly_wait(20)
 driver.execute_script("document.body.style.zoom='50%'")
 
-user = "ojsmanager@ascendensasia.com"
-passw = "Ojsm#220615!"
 
 # LOGIN
-driver.find_element(By.ID, "username").send_keys(user)
+driver.find_element(By.ID, "username").send_keys(config.user)
 time.sleep(.33);
 
-driver.find_element(By.ID, "password").send_keys(passw)
+driver.find_element(By.ID, "password").send_keys(config.passw)
 time.sleep(.33);
 
 login = driver.find_element(By.CLASS_NAME, "submit").click();
